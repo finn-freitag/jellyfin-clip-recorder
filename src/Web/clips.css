@@ -1,0 +1,101 @@
+.clipsRoot, .clipPlayer { --clips-accent: var(--jf-palette-primary-main, #00a4dc); --clips-red: #e53935; }
+.clipsRoot { padding-top: 1em; padding-bottom: 6em; }
+.clipsRoot button, .clipPlayer button, .clipsExport button { font: inherit; color: inherit; cursor: pointer; }
+
+.clipsBar { display: flex; flex-wrap: wrap; align-items: center; gap: .6em; min-height: 3em; margin-bottom: 1em; }
+.clipsBar .clipsCount { margin-right: auto; opacity: .8; }
+.clipsButton {
+    display: inline-flex; align-items: center; gap: .4em; padding: .55em 1em; border: 0; border-radius: .3em;
+    background: rgba(128, 128, 128, .25);
+}
+.clipsButton:hover { background: rgba(128, 128, 128, .4); }
+.clipsButton.primary { background: var(--clips-accent); color: #fff; }
+.clipsButton.primary:hover { filter: brightness(1.12); }
+.clipsButton:disabled { opacity: .45; cursor: default; }
+.clipsButton .material-icons, .clipsIcon .material-icons { font-size: 1.4em; }
+.clipsIcon { display: inline-flex; padding: .5em; border: 0; border-radius: 50%; background: none; }
+.clipsIcon:hover { background: rgba(128, 128, 128, .35); }
+.clipsRoot :focus-visible, .clipPlayer :focus-visible, .clipsExport :focus-visible { outline: 2px solid var(--clips-accent); outline-offset: 2px; }
+
+.clipsEmpty { max-width: 32em; margin: 12vh auto; text-align: center; line-height: 1.6; opacity: .8; }
+.clipsEmpty .material-icons { font-size: 4em; }
+.clipsGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17em), 1fr)); gap: 1.4em 1.1em; }
+.clipCard { position: relative; }
+.clipCard .clipOpen { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: start; }
+.clipThumb {
+    position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; overflow: hidden;
+    border-radius: .4em; background: #111; color: #777;
+}
+.clipThumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.clipOpen:hover .clipThumb::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, .3); }
+.clipLength {
+    position: absolute; right: .5em; bottom: .5em; z-index: 1; padding: .15em .5em; border-radius: .3em;
+    background: rgba(0, 0, 0, .75); color: #fff; font-size: .85em; font-variant-numeric: tabular-nums;
+}
+.clipInfo { display: flex; align-items: flex-start; gap: .3em; margin-top: .5em; }
+.clipText { flex: 1; min-width: 0; }
+.clipTitle, .clipMeta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clipMeta { margin-top: .2em; font-size: .85em; opacity: .7; }
+.clipCheck {
+    position: absolute; top: .3em; left: .3em; z-index: 2; padding: .35em; border: 0; border-radius: 50%;
+    background: rgba(0, 0, 0, .6); color: #fff !important; opacity: 0;
+}
+.clipCheck .material-icons { display: block; font-size: 1.5em; }
+.clipCard:hover .clipCheck, .clipCheck:focus-visible, .clipsSelecting .clipCheck { opacity: 1; }
+.clipCard.selected .clipCheck { color: var(--clips-accent) !important; }
+.clipCard.selected .clipThumb { box-shadow: 0 0 0 3px var(--clips-accent); }
+@media (hover: none) { .clipCheck { opacity: 1; } }
+
+.clipsExport {
+    position: fixed; right: 1.2em; bottom: 1.2em; z-index: 1400; display: flex; align-items: center; gap: .8em;
+    width: min(24em, calc(100vw - 2.4em)); box-sizing: border-box; padding: .8em 1em; border-radius: .5em;
+    background: #2b2b2b; color: #fff; box-shadow: 0 .3em 1.2em rgba(0, 0, 0, .6);
+}
+.clipsExport > div { flex: 1; }
+.clipsExport progress { width: 100%; margin-top: .4em; accent-color: #00a4dc; }
+
+.clipPlayer {
+    position: fixed; inset: 0; z-index: 1300; display: flex; flex-direction: column; background: #000; color: #fff;
+    user-select: none; -webkit-user-select: none;
+}
+.clipPlayer header, .clipPlayer footer { flex: none; padding: .6em 1em; background: #141414; }
+.clipPlayer header { display: flex; flex-wrap: wrap; align-items: center; gap: .5em; }
+.clipPlayer header > .clipText { min-width: 8em; }
+.clipStage { position: relative; flex: 1; min-height: 0; }
+.clipStage video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.clipStage .clipMessage {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 2em;
+    text-align: center; pointer-events: none; text-shadow: 0 0 .5em #000;
+}
+.clipControls { display: flex; flex-wrap: wrap; align-items: center; gap: .4em; }
+.clipControls .clipTime { font-variant-numeric: tabular-nums; }
+.clipControls .spacer { flex: 1; }
+.clipControls input[type=range] { width: 6em; accent-color: var(--clips-accent); }
+
+.clipTrack { position: relative; height: 1.6em; margin: .2em 0; cursor: pointer; touch-action: none; }
+.clipTrack::before { content: ''; position: absolute; inset: calc(50% - .15em) 0; border-radius: .15em; background: #4a4a4a; }
+.clipTrack .clipPlayed { position: absolute; top: calc(50% - .15em); height: .3em; left: 0; border-radius: .15em; background: var(--clips-accent); }
+
+.clipEditor { display: none; padding: .2em .8em .4em; }
+.clipPlayer.editing .clipEditor { display: block; }
+.clipPlayer.editing .clipTrack { display: none; }
+.clipZoomTrack { position: relative; height: 5.2em; overflow: hidden; border-radius: .3em; background: #262626; cursor: pointer; touch-action: none; }
+.clipZoomTrack .clipTick {
+    position: absolute; top: 0; bottom: 0; padding-left: .3em; border-left: 1px solid #484848; color: #aaa; font-size: .75em;
+    pointer-events: none; white-space: nowrap; font-variant-numeric: tabular-nums;
+}
+.clipRange { position: absolute; top: 1.4em; bottom: 0; background: rgba(0, 164, 220, .3); border-block: 2px solid var(--clips-accent); pointer-events: none; }
+.clipHandle { position: absolute; top: 1.4em; bottom: 0; width: 2.2em; margin-left: -1.1em; cursor: ew-resize; touch-action: none; }
+.clipHandle::before { content: ''; position: absolute; top: 0; bottom: 0; width: .8em; background: var(--clips-accent); }
+.clipHandle::after { content: ''; position: absolute; top: 35%; bottom: 35%; width: 2px; background: #fff; }
+.clipHandle.begin::before { right: 50%; border-radius: .4em 0 0 .4em; }
+.clipHandle.begin::after { right: calc(50% + .35em); }
+.clipHandle.end::before { left: 50%; border-radius: 0 .4em .4em 0; }
+.clipHandle.end::after { left: calc(50% + .35em); }
+.clipHead { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #fff; pointer-events: none; }
+.clipOverview { position: relative; height: 1em; margin-top: .5em; border-radius: .3em; background: #262626; cursor: pointer; overflow: hidden; touch-action: none; }
+.clipOverview .clipWindow { position: absolute; top: 0; bottom: 0; min-width: 6px; box-sizing: border-box; border: 1px solid #ccc; border-radius: .3em; background: rgba(255, 255, 255, .15); }
+.clipOverview .clipMark { position: absolute; top: 0; bottom: 0; min-width: 3px; background: var(--clips-accent); }
+.clipEditRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6em 1.5em; margin-top: .6em; }
+.clipEditGroup { display: flex; align-items: center; gap: .3em; }
+.clipEditGroup b { min-width: 6.6em; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; }

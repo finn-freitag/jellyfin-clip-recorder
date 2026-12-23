@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clip Recorder</title>
+</head>
+<body>
+<div id="ClipRecorderConfigPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-input,emby-button,emby-checkbox">
+    <div data-role="content">
+        <div class="content-primary">
+            <h1>Clip Recorder</h1>
+            <form id="ClipRecorderConfigForm">
+                <div class="inputContainer">
+                    <input is="emby-input" type="text" id="ShortcutKey" required maxlength="1" pattern="\S" label="Keyboard shortcut" />
+                    <div class="fieldDescription">Single key that starts and stops the recording. Already used by the player: F, G, H, J, K, L, M, N, P, 0-9, comma and period.</div>
+                </div>
+                <div class="inputContainer">
+                    <input is="emby-input" type="number" id="MaxClipMinutes" required min="1" max="600" label="Maximum clip length (minutes)" />
+                </div>
+                <div class="checkboxContainer">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="AdminsOnly" />
+                        <span>Only administrators can record clips</span>
+                    </label>
+                </div>
+                <button is="emby-button" type="submit" class="raised button-submit block"><span>Save</span></button>
+            </form>
+        </div>
+    </div>
+    <script type="text/javascript">
+        (function () {
+            const pluginId = '7c1e9a53-4f0d-4b7e-9a35-2d8f6b1c0e47';
+            const page = document.querySelector('#ClipRecorderConfigPage');
+            const field = id => page.querySelector('#' + id);
+
+            page.addEventListener('pageshow', async () => {
+                Dashboard.showLoadingMsg();
+                const config = await ApiClient.getPluginConfiguration(pluginId);
+                for (const id of ['ShortcutKey', 'MaxClipMinutes']) field(id).value = config[id];
+                field('AdminsOnly').checked = config.AdminsOnly;
+                Dashboard.hideLoadingMsg();
+            });
+
+            field('ClipRecorderConfigForm').addEventListener('submit', async e => {
+                e.preventDefault();
+                Dashboard.showLoadingMsg();
+                const config = await ApiClient.getPluginConfiguration(pluginId);
+                config.ShortcutKey = field('ShortcutKey').value;
+                config.MaxClipMinutes = parseInt(field('MaxClipMinutes').value, 10);
+                config.AdminsOnly = field('AdminsOnly').checked;
+                Dashboard.processPluginConfigurationUpdateResult(await ApiClient.updatePluginConfiguration(pluginId, config));
+            });
+        })();
+    </script>
+</div>
+</body>
+</html>
