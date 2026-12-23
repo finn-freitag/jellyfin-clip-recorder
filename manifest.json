@@ -1,0 +1,28 @@
+[
+  {
+    "guid": "7c1e9a53-4f0d-4b7e-9a35-2d8f6b1c0e47",
+    "name": "Clip Recorder",
+    "description": "Record clips in the video player, find them in their own Clips library, change their begin and end later and export them as MP4.",
+    "overview": "Record, edit and export clips of your movies",
+    "owner": "finn-freitag",
+    "category": "General",
+    "versions": [
+      {
+        "version": "2.0.0.12",
+        "changelog": "First public release: record clips in the player, Clips library, editor for begin and end, export as MP4 or ZIP. Supports Jellyfin 12 and 10.11.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/finn-freitag/jellyfin-clip-recorder/releases/download/v2.0.0/clip-recorder-jellyfin-12.zip",
+        "checksum": "f1ccc90c458d49da1c14e81379ccbd33",
+        "timestamp": "2026-12-23T00:17:32Z"
+      },
+      {
+        "version": "2.0.0.11",
+        "changelog": "First public release: record clips in the player, Clips library, editor for begin and end, export as MP4 or ZIP. Supports Jellyfin 12 and 10.11.",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "https://github.com/finn-freitag/jellyfin-clip-recorder/releases/download/v2.0.0/clip-recorder-jellyfin-10.11.zip",
+        "checksum": "d2c67a157ad8b54e823182c00f30cd47",
+        "timestamp": "2026-12-23T00:17:32Z"
+      }
+    ]
+  }
+]
